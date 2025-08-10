@@ -1,0 +1,27 @@
+# Format: A,price,quantity,type(B/S) for Add
+# Format: C,order_id for Cancel
+
+# Add some sell orders (Asks)
+A,101.5,50,S
+A,101.0,100,S
+A,102.0,75,S
+
+# Add a buy order that doesn't trade yet
+A,99.0,20,B
+
+# Add a buy order that crosses the best ask and creates a trade
+# This should match with the 100 shares @ 101.0
+A,101.0,80,B
+
+# Add another buy order that takes the rest of the 101.0 ask and part of the 101.5 ask
+A,101.6,40,B
+
+# Add an order we will cancel later
+A,98.0,200,B
+
+# Cancel the order with ID 6 (the one we just added)
+C,6
+
+# Try to match with the cancelled order. This buy order should match with the remaining
+# 30 shares @ 101.5, not the cancelled order @ 98.0
+A,101.5,50,B
